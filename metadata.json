@@ -1,0 +1,6 @@
+{
+  "name": "SIRUKA",
+  "description": "Sistem Informasi Peminjaman Ruangan Kampus (SIRUKA) untuk Aula, Laboratorium, Ruang Kelas, dan Ruang Rapat, mendukung peran Mahasiswa, Dosen, dan Admin dengan fitur Booking, Persetujuan, Jadwal, Pembatalan, dan Riwayat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

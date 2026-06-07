@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+html.dark {
+  filter: invert(0.93) hue-rotate(180deg);
+  background: white; /* to ensure the background inverts to dark */
+  min-height: 100vh;
+}
+
+/* Revert media back to normal */
+html.dark img,
+html.dark svg,
+html.dark video {
+  filter: invert(1) hue-rotate(180deg);
+}
