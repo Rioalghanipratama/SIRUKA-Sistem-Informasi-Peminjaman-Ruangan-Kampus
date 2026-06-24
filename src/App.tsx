@@ -43,7 +43,8 @@ import {
   Check,
   Moon,
   Sun,
-  X
+  X,
+  Loader2
 } from 'lucide-react';
 
 export default function App() {
@@ -93,6 +94,7 @@ export default function App() {
   const [lastViewedNotifications, setLastViewedNotifications] = useState<number>(() => {
     return parseInt(localStorage.getItem('siperum_notif_viewed') || '0', 10);
   });
+  const [isLoggingOut, setIsLoggingOut] = useState<boolean>(false);
 
   const handleToggleNotifications = () => {
     setShowNotifications(!showNotifications);
@@ -280,9 +282,13 @@ export default function App() {
 
   // Sign out Event Handler
   const handleLogout = () => {
-    setActiveUser(null);
-    localStorage.removeItem('siperum_logged_user');
-    triggerToast('Anda telah keluar dari akun.', 'info');
+    setIsLoggingOut(true);
+    setTimeout(() => {
+      setActiveUser(null);
+      localStorage.removeItem('siperum_logged_user');
+      triggerToast('Anda telah keluar dari akun.', 'info');
+      setIsLoggingOut(false);
+    }, 500);
   };
 
   // Sign in Event Handler
@@ -501,7 +507,7 @@ export default function App() {
 
 
       {/* Main Beautiful Header Navigation */}
-      <header className="bg-white border-b border-slate-100 sticky top-0 z-40 px-4 lg:px-8 py-3.5 shadow-xs">
+      <header className="bg-white border-b border-slate-100 sticky top-0 z-40 px-4 lg:px-8 py-3.5 shadow-xs print:hidden">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row gap-4 items-center justify-between">
           
           {/* Logo Brand Brand Identity */}
@@ -591,10 +597,15 @@ export default function App() {
               <button
                 id="logout-btn"
                 onClick={handleLogout}
-                className="flex items-center gap-1.5 bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-250 text-slate-650 hover:text-rose-600 py-1.5 px-3 rounded-lg text-2xs font-bold transition-all cursor-pointer shadow-3xs"
+                disabled={isLoggingOut}
+                className="flex items-center gap-1.5 bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-250 text-slate-650 hover:text-rose-600 py-1.5 px-3 rounded-lg text-2xs font-bold transition-all duration-300 hover:scale-105 hover:shadow-md cursor-pointer shadow-3xs disabled:opacity-50 disabled:pointer-events-none"
               >
-                <LogOut className="w-3.5 h-3.5" />
-                Keluar
+                {isLoggingOut ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin text-rose-600" />
+                ) : (
+                  <LogOut className="w-3.5 h-3.5" />
+                )}
+                {isLoggingOut ? 'Mengeluarkan...' : 'Keluar'}
               </button>
             </div>
           </div>
@@ -602,7 +613,7 @@ export default function App() {
       </header>
 
       {/* Hero Welcome banner panel identifying the active user context */}
-      <section className="bg-slate-900 text-white py-6 px-4 lg:px-8 border-b border-indigo-900/60 relative overflow-hidden shrink-0">
+      <section className="bg-slate-900 text-white py-6 px-4 lg:px-8 border-b border-indigo-900/60 relative overflow-hidden shrink-0 print:hidden">
         <div className="absolute inset-0 bg-radial-at-t from-indigo-950 via-slate-900 to-slate-950"></div>
         <div className="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-indigo-500/10 blur-3xl"></div>
         
@@ -642,7 +653,7 @@ export default function App() {
       <main className="max-w-7xl mx-auto w-full px-4 lg:px-8 py-8 flex-1 flex flex-col gap-8">
         
         {/* Navigation Tabs Bar */}
-        <div className="flex flex-wrap items-center border-b border-slate-200 gap-1.5 pb-0.5 select-none">
+        <div className="flex flex-wrap items-center border-b border-slate-200 gap-1.5 pb-0.5 select-none print:hidden">
           {activeUser.role !== 'admin' ? (
             <>
               <button

@@ -90,7 +90,7 @@ export default function ApprovalCenter({
               : 'bg-white border-slate-100 text-slate-700 hover:border-slate-200'
           }`}
         >
-          <div className="text-xs font-semibold uppercase tracking-wider opacity-90">Menunggu Review</div>
+          <div className="text-xs font-semibold uppercase tracking-wider opacity-90">Menunggu Persetujuan</div>
           <div className="text-3xl font-extrabold mt-1">{pendingBookings.length}</div>
         </div>
 
@@ -179,7 +179,7 @@ export default function ApprovalCenter({
                     </span>
                     {booking.status === 'pending_approval' && (
                       <span className="text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200 rounded px-2 py-0.5">
-                        Menunggu Review {activeUser.role === 'dosen' ? 'Dosen' : 'Admin'}
+                        Menunggu Persetujuan {activeUser.role === 'dosen' ? 'Dosen' : 'Admin'}
                       </span>
                     )}
                     {booking.status === 'approved' && (

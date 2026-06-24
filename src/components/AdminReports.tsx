@@ -11,7 +11,8 @@ import {
   XSquare, 
   AlertCircle,
   Users,
-  Download
+  Download,
+  Printer
 } from 'lucide-react';
 
 interface AdminReportsProps {
@@ -98,17 +99,35 @@ export default function AdminReports({ bookings, rooms }: AdminReportsProps) {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+      {/* Print-only Header Cover */}
+      <div className="hidden print:block border-b-2 border-slate-900 pb-6 mb-8 text-center">
+        <h1 className="text-3xl font-black text-slate-900 uppercase tracking-tight">Laporan & Analisis Statistik SIRUKA</h1>
+        <p className="text-xs text-slate-500 font-bold mt-1.5 uppercase tracking-wider">Sistem Informasi Peminjaman Ruangan Kampus</p>
+        <div className="mt-4 flex justify-between items-center text-2xs text-slate-600 font-mono">
+          <span>Dicetak oleh: Administrator SIRUKA ({new Date().toLocaleString('id-ID', { dateStyle: 'long', timeStyle: 'short' })})</span>
+          <span>Status Sistem: Aktif (Realtime)</span>
+        </div>
+      </div>
+
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 print:hidden">
         <div>
           <h3 className="text-lg font-black text-slate-800">Laporan & Analisis Statistik SIRUKA</h3>
           <p className="text-xs text-slate-500 font-medium">Informasi real-time utilisasi ruangan, distribusi departemen pengaju, serta persentase status persetujuan.</p>
         </div>
-        <button
-          onClick={exportToCSV}
-          className="flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-xl transition-all shadow-sm"
-        >
-          <Download className="w-4 h-4" /> Export CSV
-        </button>
+        <div className="flex gap-2 shrink-0">
+          <button
+            onClick={exportToCSV}
+            className="flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold rounded-xl transition-all shadow-sm cursor-pointer"
+          >
+            <Download className="w-4 h-4" /> Export CSV
+          </button>
+          <button
+            onClick={() => window.print()}
+            className="flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition-all shadow-sm cursor-pointer"
+          >
+            <Printer className="w-4 h-4" /> Cetak Laporan
+          </button>
+        </div>
       </div>
 
       {/* KPI Metrics Dashboard Cards row */}
@@ -138,7 +157,7 @@ export default function AdminReports({ bookings, rooms }: AdminReportsProps) {
             <AlertCircle className="w-5 h-5 animate-bounce" />
           </div>
           <div>
-            <span className="text-[10px] text-slate-400 font-bold uppercase block">Menunggu Review</span>
+            <span className="text-[10px] text-slate-400 font-bold uppercase block">Menunggu Persetujuan</span>
             <span className="text-xl font-black text-slate-800 leading-none">{pending} <span className="text-xs font-semibold text-amber-500">({pendingPercent}%)</span></span>
           </div>
         </div>
