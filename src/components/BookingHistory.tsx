@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Booking, UserSession, RoomType } from '../types';
 import { Search, Filter, History, Trash2, Calendar, Clock, AlertTriangle, CheckCircle, XCircle, Ban, ArrowUpRight, Printer } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
 
 interface BookingHistoryProps {
   bookings: Booking[];
@@ -286,210 +287,241 @@ export default function BookingHistory({
       </div>
 
       {/* Confirmation of Cancellation Popover Dialog */}
-      {confirmCancelId && (
-        <div className="fixed inset-0 z-55 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-xl border border-slate-100 max-w-sm w-full overflow-hidden p-6 space-y-4">
-            <div className="flex items-center gap-3 text-rose-600">
-              <div className="bg-rose-50 p-2.5 rounded-full text-rose-600">
-                <AlertTriangle className="w-6 h-6" />
-              </div>
-              <h3 className="font-bold text-slate-800 text-lg">Batalkan Peminjaman?</h3>
-            </div>
-            
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Apakah Anda yakin ingin membatalkan peminjaman ruangan ini? Pembatalan bersifat permanen dan slot waktu yang dibebaskan akan kembali tersedia bagi civitas akademika lainnya.
-            </p>
+      <AnimatePresence>
+        {confirmCancelId && (
+          <div className="fixed inset-0 z-55 overflow-y-auto flex items-center justify-center p-4">
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm"
+              onClick={() => setConfirmCancelId(null)}
+            ></motion.div>
 
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-50">
-              <button
-                onClick={() => setConfirmCancelId(null)}
-                className="text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 px-4 py-2 rounded-lg cursor-pointer transition-colors"
-              >
-                Kembali
-              </button>
-              <button
-                id="btn-confirm-cancel-booking"
-                onClick={confirmCancellation}
-                className="text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 px-5 py-2 rounded-lg shadow-sm cursor-pointer transition-colors"
-              >
-                Ya, Batalkan Booking
-              </button>
-            </div>
+            {/* Dialog Content */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 10 }}
+              transition={{ type: 'spring', duration: 0.3 }}
+              className="bg-white rounded-2xl shadow-xl border border-slate-100 max-w-sm w-full overflow-hidden p-6 space-y-4 relative z-10"
+            >
+              <div className="flex items-center gap-3 text-rose-600">
+                <div className="bg-rose-50 p-2.5 rounded-full text-rose-600 animate-pulse">
+                  <AlertTriangle className="w-6 h-6" />
+                </div>
+                <h3 className="font-bold text-slate-800 text-lg">Batalkan Peminjaman?</h3>
+              </div>
+              
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Apakah Anda yakin ingin membatalkan peminjaman ruangan ini? Pembatalan bersifat permanen dan slot waktu yang dibebaskan akan kembali tersedia bagi civitas akademika lainnya.
+              </p>
+
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-50">
+                <button
+                  onClick={() => setConfirmCancelId(null)}
+                  className="text-xs font-semibold text-slate-650 bg-white hover:bg-slate-100 border border-slate-200 px-4 py-2 rounded-xl transition-all cursor-pointer shadow-3xs"
+                >
+                  Kembali
+                </button>
+                <button
+                  id="btn-confirm-cancel-booking"
+                  onClick={confirmCancellation}
+                  className="text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 px-5 py-2 rounded-xl flex items-center gap-1.5 transition-all cursor-pointer shadow-sm"
+                >
+                  Ya, Batalkan Booking
+                </button>
+              </div>
+            </motion.div>
           </div>
-        </div>
-      )}
+        )}
+      </AnimatePresence>
 
       {/* Print-friendly Booking Ticket Modal */}
-      {selectedPrintBooking && (
-        <div className="fixed inset-0 z-55 flex items-center justify-center p-4 print:p-0 print:absolute print:inset-0">
-          {/* Backdrop - hidden on print */}
-          <div 
-            className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm print:hidden" 
-            onClick={() => setSelectedPrintBooking(null)}
-          ></div>
-          
-          {/* Card Container */}
-          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden relative z-10 flex flex-col max-h-[90vh] print:shadow-none print:rounded-none print:w-full print:max-w-none print:max-h-none print:static">
+      <AnimatePresence>
+        {selectedPrintBooking && (
+          <div className="fixed inset-0 z-55 flex items-center justify-center p-4 print:p-0 print:absolute print:inset-0">
+            {/* Backdrop - hidden on print */}
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm print:hidden" 
+              onClick={() => setSelectedPrintBooking(null)}
+            ></motion.div>
             
-            {/* Header - custom styled, different on print */}
-            <div className="bg-slate-800 p-5 flex justify-between items-center text-white shrink-0 print:bg-white print:text-slate-900 print:border-b-2 print:border-slate-800 print:px-0">
-              <div>
-                <h2 className="text-lg font-bold flex items-center gap-2 print:text-xl">
-                  <Printer className="w-5 h-5 text-blue-400 print:hidden" />
-                  TIKET PEMINJAMAN RUANGAN
-                </h2>
-                <p className="text-slate-300 text-2xs mt-0.5 font-medium print:text-slate-500 uppercase tracking-wider font-mono">
-                  ID Booking: {selectedPrintBooking.id}
-                </p>
-              </div>
-              <button 
-                onClick={() => setSelectedPrintBooking(null)}
-                className="p-1.5 hover:bg-slate-700 rounded-full transition-colors print:hidden cursor-pointer"
-              >
-                <XCircle className="w-5 h-5 text-slate-300" />
-              </button>
-            </div>
-
-            {/* Ticket Body */}
-            <div className="p-6 overflow-y-auto space-y-6 bg-slate-50/50 print:bg-white print:p-0">
+            {/* Card Container */}
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.95, y: 15 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 15 }}
+              transition={{ type: 'spring', duration: 0.4 }}
+              className="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden relative z-10 flex flex-col max-h-[90vh] print:shadow-none print:rounded-none print:w-full print:max-w-none print:max-h-none print:static"
+            >
               
-              {/* Main Status Stamp */}
-              <div className="flex items-center justify-between border-b border-dashed border-slate-200 pb-4 print:border-slate-800">
+              {/* Header - custom styled, different on print */}
+              <div className="bg-slate-800 p-5 flex justify-between items-center text-white shrink-0 print:bg-white print:text-slate-900 print:border-b-2 print:border-slate-800 print:px-0">
                 <div>
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Status Pengajuan</span>
-                  <span className={`inline-flex items-center gap-1.5 mt-1 text-xs font-extrabold uppercase px-3 py-1 rounded-full border ${
-                    selectedPrintBooking.status === 'approved' 
-                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200 print:bg-white print:text-emerald-800' 
-                      : selectedPrintBooking.status === 'rejected'
-                      ? 'bg-rose-50 text-rose-700 border-rose-200 print:bg-white print:text-rose-800'
-                      : selectedPrintBooking.status === 'cancelled'
-                      ? 'bg-slate-50 text-slate-750 border-slate-200 print:bg-white print:text-slate-600'
-                      : 'bg-amber-50 text-amber-700 border-amber-200 print:bg-white print:text-amber-800'
-                  }`}>
-                    {selectedPrintBooking.status === 'approved' && <CheckCircle className="w-3.5 h-3.5" />}
-                    {selectedPrintBooking.status === 'rejected' && <XCircle className="w-3.5 h-3.5" />}
-                    {selectedPrintBooking.status === 'cancelled' && <Ban className="w-3.5 h-3.5" />}
-                    {selectedPrintBooking.status === 'pending_approval' && <Clock className="w-3.5 h-3.5 animate-pulse print:animate-none" />}
-                    {selectedPrintBooking.status === 'approved' ? 'Disetujui' : selectedPrintBooking.status === 'rejected' ? 'Ditolak' : selectedPrintBooking.status === 'cancelled' ? 'Dibatalkan' : 'Menunggu Persetujuan'}
-                  </span>
+                  <h2 className="text-lg font-bold flex items-center gap-2 print:text-xl">
+                    <Printer className="w-5 h-5 text-blue-400 print:hidden" />
+                    TIKET PEMINJAMAN RUANGAN
+                  </h2>
+                  <p className="text-slate-300 text-2xs mt-0.5 font-medium print:text-slate-500 uppercase tracking-wider font-mono">
+                    ID Booking: {selectedPrintBooking.id}
+                  </p>
                 </div>
-                <div className="text-right">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Tanggal Cetak</span>
-                  <span className="text-xs font-mono text-slate-700 font-semibold">{new Date().toLocaleDateString('id-ID', { dateStyle: 'medium' })}</span>
-                </div>
+                <button 
+                  onClick={() => setSelectedPrintBooking(null)}
+                  className="p-1.5 hover:bg-slate-700 rounded-full transition-colors print:hidden cursor-pointer"
+                >
+                  <XCircle className="w-5 h-5 text-slate-300" />
+                </button>
               </div>
 
-              {/* Room Information */}
-              <div className="space-y-3">
-                <h4 className="text-2xs font-extrabold text-blue-600 uppercase tracking-wider print:text-slate-900 print:font-black">I. INFORMASI RUANGAN</h4>
-                <div className="grid grid-cols-2 gap-4 bg-white border border-slate-100 rounded-xl p-4 shadow-3xs print:border-none print:shadow-none print:p-0 print:grid-cols-1 print:gap-2">
+              {/* Ticket Body */}
+              <div className="p-6 overflow-y-auto space-y-6 bg-slate-50/50 print:bg-white print:p-0">
+                
+                {/* Main Status Stamp */}
+                <div className="flex items-center justify-between border-b border-dashed border-slate-200 pb-4 print:border-slate-800">
                   <div>
-                    <span className="text-[10px] text-slate-400 font-bold uppercase">Nama Ruangan</span>
-                    <p className="text-sm font-bold text-slate-800">{selectedPrintBooking.roomName}</p>
+                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Status Pengajuan</span>
+                    <span className={`inline-flex items-center gap-1.5 mt-1 text-xs font-extrabold uppercase px-3 py-1 rounded-full border ${
+                      selectedPrintBooking.status === 'approved' 
+                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200 print:bg-white print:text-emerald-800' 
+                        : selectedPrintBooking.status === 'rejected'
+                        ? 'bg-rose-50 text-rose-700 border-rose-200 print:bg-white print:text-rose-800'
+                        : selectedPrintBooking.status === 'cancelled'
+                        ? 'bg-slate-50 text-slate-750 border-slate-200 print:bg-white print:text-slate-600'
+                        : 'bg-amber-50 text-amber-700 border-amber-200 print:bg-white print:text-amber-800'
+                    }`}>
+                      {selectedPrintBooking.status === 'approved' && <CheckCircle className="w-3.5 h-3.5" />}
+                      {selectedPrintBooking.status === 'rejected' && <XCircle className="w-3.5 h-3.5" />}
+                      {selectedPrintBooking.status === 'cancelled' && <Ban className="w-3.5 h-3.5" />}
+                      {selectedPrintBooking.status === 'pending_approval' && <Clock className="w-3.5 h-3.5 animate-pulse print:animate-none" />}
+                      {selectedPrintBooking.status === 'approved' ? 'Disetujui' : selectedPrintBooking.status === 'rejected' ? 'Ditolak' : selectedPrintBooking.status === 'cancelled' ? 'Dibatalkan' : 'Menunggu Persetujuan'}
+                    </span>
                   </div>
-                  <div>
-                    <span className="text-[10px] text-slate-400 font-bold uppercase">Tipe Ruangan</span>
-                    <p className="text-sm font-bold text-slate-800 uppercase">{selectedPrintBooking.roomType}</p>
+                  <div className="text-right">
+                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Tanggal Cetak</span>
+                    <span className="text-xs font-mono text-slate-700 font-semibold">{new Date().toLocaleDateString('id-ID', { dateStyle: 'medium' })}</span>
                   </div>
                 </div>
-              </div>
 
-              {/* Schedule Information */}
-              <div className="space-y-3">
-                <h4 className="text-2xs font-extrabold text-blue-600 uppercase tracking-wider print:text-slate-900 print:font-black">II. WAKTU PEMINJAMAN</h4>
-                <div className="grid grid-cols-2 gap-4 bg-white border border-slate-100 rounded-xl p-4 shadow-3xs print:border-none print:shadow-none print:p-0 print:grid-cols-1 print:gap-2">
-                  <div>
-                    <span className="text-[10px] text-slate-400 font-bold uppercase">Tanggal</span>
-                    <p className="text-sm font-bold text-slate-800">{selectedPrintBooking.date}</p>
-                  </div>
-                  <div>
-                    <span className="text-[10px] text-slate-400 font-bold uppercase">Waktu / Jam</span>
-                    <p className="text-sm font-bold text-slate-800">{selectedPrintBooking.startTime} - {selectedPrintBooking.endTime}</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* User / Requestor Info */}
-              <div className="space-y-3">
-                <h4 className="text-2xs font-extrabold text-blue-600 uppercase tracking-wider print:text-slate-900 print:font-black">III. IDENTITAS PEMINJAM</h4>
-                <div className="bg-white border border-slate-100 rounded-xl p-4 shadow-3xs space-y-3 print:border-none print:shadow-none print:p-0 print:space-y-2">
-                  <div className="grid grid-cols-2 gap-2 print:grid-cols-1">
+                {/* Room Information */}
+                <div className="space-y-3">
+                  <h4 className="text-2xs font-extrabold text-blue-600 uppercase tracking-wider print:text-slate-900 print:font-black">I. INFORMASI RUANGAN</h4>
+                  <div className="grid grid-cols-2 gap-4 bg-white border border-slate-100 rounded-xl p-4 shadow-3xs print:border-none print:shadow-none print:p-0 print:grid-cols-1 print:gap-2">
                     <div>
-                      <span className="text-[10px] text-slate-400 font-bold uppercase">Nama Lengkap</span>
-                      <p className="text-xs font-bold text-slate-800">{selectedPrintBooking.userName}</p>
+                      <span className="text-[10px] text-slate-400 font-bold uppercase">Nama Ruangan</span>
+                      <p className="text-sm font-bold text-slate-800">{selectedPrintBooking.roomName}</p>
                     </div>
                     <div>
-                      <span className="text-[10px] text-slate-400 font-bold uppercase">NIM / NIDN / NIP</span>
-                      <p className="text-xs font-mono font-bold text-slate-800">{selectedPrintBooking.userIdNumber}</p>
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-2 gap-2 print:grid-cols-1">
-                    <div>
-                      <span className="text-[10px] text-slate-400 font-bold uppercase">Peran Civitas</span>
-                      <p className="text-xs font-bold text-slate-800 uppercase">{selectedPrintBooking.userRole}</p>
-                    </div>
-                    <div>
-                      <span className="text-[10px] text-slate-400 font-bold uppercase">Instansi / Departemen</span>
-                      <p className="text-xs font-bold text-slate-800">{selectedPrintBooking.department}</p>
+                      <span className="text-[10px] text-slate-400 font-bold uppercase">Tipe Ruangan</span>
+                      <p className="text-sm font-bold text-slate-800 uppercase">{selectedPrintBooking.roomType}</p>
                     </div>
                   </div>
                 </div>
-              </div>
 
-              {/* Purpose / Notes */}
-              <div className="space-y-3">
-                <h4 className="text-2xs font-extrabold text-blue-600 uppercase tracking-wider print:text-slate-900 print:font-black">IV. TUJUAN & KETERANGAN</h4>
-                <div className="bg-white border border-slate-100 rounded-xl p-4 shadow-3xs space-y-2 print:border-none print:shadow-none print:p-0">
-                  <div>
-                    <span className="text-[10px] text-slate-400 font-bold uppercase">Tujuan Penggunaan</span>
-                    <p className="text-xs text-slate-700 italic leading-relaxed font-medium">"{selectedPrintBooking.purpose}"</p>
+                {/* Schedule Information */}
+                <div className="space-y-3">
+                  <h4 className="text-2xs font-extrabold text-blue-600 uppercase tracking-wider print:text-slate-900 print:font-black">II. WAKTU PEMINJAMAN</h4>
+                  <div className="grid grid-cols-2 gap-4 bg-white border border-slate-100 rounded-xl p-4 shadow-3xs print:border-none print:shadow-none print:p-0 print:grid-cols-1 print:gap-2">
+                    <div>
+                      <span className="text-[10px] text-slate-400 font-bold uppercase">Tanggal</span>
+                      <p className="text-sm font-bold text-slate-800">{selectedPrintBooking.date}</p>
+                    </div>
+                    <div>
+                      <span className="text-[10px] text-slate-400 font-bold uppercase">Waktu / Jam</span>
+                      <p className="text-sm font-bold text-slate-800">{selectedPrintBooking.startTime} - {selectedPrintBooking.endTime}</p>
+                    </div>
                   </div>
-                  {selectedPrintBooking.approvedBy && (
-                    <div className="pt-2 border-t border-slate-100 print:border-slate-300">
-                      <span className="text-[10px] text-slate-400 font-bold uppercase">Catatan Persetujuan</span>
-                      <p className="text-xs text-emerald-700 font-semibold">"{selectedPrintBooking.approvedBy}"</p>
-                    </div>
-                  )}
-                  {selectedPrintBooking.rejectionReason && (
-                    <div className="pt-2 border-t border-slate-100 print:border-slate-300">
-                      <span className="text-[10px] text-slate-400 font-bold uppercase">Alasan Penolakan</span>
-                      <p className="text-xs text-rose-700 font-semibold">"{selectedPrintBooking.rejectionReason}"</p>
-                    </div>
-                  )}
                 </div>
+
+                {/* User / Requestor Info */}
+                <div className="space-y-3">
+                  <h4 className="text-2xs font-extrabold text-blue-600 uppercase tracking-wider print:text-slate-900 print:font-black">III. IDENTITAS PEMINJAM</h4>
+                  <div className="bg-white border border-slate-100 rounded-xl p-4 shadow-3xs space-y-3 print:border-none print:shadow-none print:p-0 print:space-y-2">
+                    <div className="grid grid-cols-2 gap-2 print:grid-cols-1">
+                      <div>
+                        <span className="text-[10px] text-slate-400 font-bold uppercase">Nama Lengkap</span>
+                        <p className="text-xs font-bold text-slate-800">{selectedPrintBooking.userName}</p>
+                      </div>
+                      <div>
+                        <span className="text-[10px] text-slate-400 font-bold uppercase">NIM / NIDN / NIP</span>
+                        <p className="text-xs font-mono font-bold text-slate-800">{selectedPrintBooking.userIdNumber}</p>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2 print:grid-cols-1">
+                      <div>
+                        <span className="text-[10px] text-slate-400 font-bold uppercase">Peran Civitas</span>
+                        <p className="text-xs font-bold text-slate-800 uppercase">{selectedPrintBooking.userRole}</p>
+                      </div>
+                      <div>
+                        <span className="text-[10px] text-slate-400 font-bold uppercase">Instansi / Departemen</span>
+                        <p className="text-xs font-bold text-slate-800">{selectedPrintBooking.department}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Purpose / Notes */}
+                <div className="space-y-3">
+                  <h4 className="text-2xs font-extrabold text-blue-600 uppercase tracking-wider print:text-slate-900 print:font-black">IV. TUJUAN & KETERANGAN</h4>
+                  <div className="bg-white border border-slate-100 rounded-xl p-4 shadow-3xs space-y-2 print:border-none print:shadow-none print:p-0">
+                    <div>
+                      <span className="text-[10px] text-slate-400 font-bold uppercase">Tujuan Penggunaan</span>
+                      <p className="text-xs text-slate-700 italic leading-relaxed font-medium">"{selectedPrintBooking.purpose}"</p>
+                    </div>
+                    {selectedPrintBooking.approvedBy && (
+                      <div className="pt-2 border-t border-slate-100 print:border-slate-300">
+                        <span className="text-[10px] text-slate-400 font-bold uppercase">Catatan Persetujuan</span>
+                        <p className="text-xs text-emerald-700 font-semibold">"{selectedPrintBooking.approvedBy}"</p>
+                      </div>
+                    )}
+                    {selectedPrintBooking.rejectionReason && (
+                      <div className="pt-2 border-t border-slate-100 print:border-slate-300">
+                        <span className="text-[10px] text-slate-400 font-bold uppercase">Alasan Penolakan</span>
+                        <p className="text-xs text-rose-700 font-semibold">"{selectedPrintBooking.rejectionReason}"</p>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Footer info/disclaimer */}
+                <div className="text-center pt-4 border-t border-dashed border-slate-200 print:border-slate-800">
+                  <p className="text-[9px] text-slate-400 font-medium uppercase tracking-wider">
+                    SIRUKA - Sistem Informasi Peminjaman Ruangan Kampus
+                  </p>
+                  <p className="text-[8px] text-slate-400 mt-0.5">
+                    Dokumen ini sah dikeluarkan secara sistem dan digunakan sebagai bukti otentik akses masuk ruangan.
+                  </p>
+                </div>
+
               </div>
 
-              {/* Footer info/disclaimer */}
-              <div className="text-center pt-4 border-t border-dashed border-slate-200 print:border-slate-800">
-                <p className="text-[9px] text-slate-400 font-medium uppercase tracking-wider">
-                  SIRUKA - Sistem Informasi Peminjaman Ruangan Kampus
-                </p>
-                <p className="text-[8px] text-slate-400 mt-0.5">
-                  Dokumen ini sah dikeluarkan secara sistem dan digunakan sebagai bukti otentik akses masuk ruangan.
-                </p>
+              {/* Footer Controls Actions - hidden on print */}
+              <div className="bg-slate-50 p-4 border-t border-slate-100 flex items-center justify-end gap-2 print:hidden shrink-0">
+                <button
+                  onClick={() => setSelectedPrintBooking(null)}
+                  className="text-xs font-semibold text-slate-650 bg-white hover:bg-slate-100 border border-slate-200 px-4 py-2 rounded-xl transition-all cursor-pointer shadow-3xs"
+                >
+                  Tutup
+                </button>
+                <button
+                  onClick={() => window.print()}
+                  className="text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 px-5 py-2 rounded-xl flex items-center gap-1.5 transition-all cursor-pointer shadow-sm"
+                >
+                  <Printer className="w-4 h-4" /> Cetak Tiket
+                </button>
               </div>
 
-            </div>
-
-            {/* Footer Controls Actions - hidden on print */}
-            <div className="bg-slate-50 p-4 border-t border-slate-100 flex items-center justify-end gap-2 print:hidden shrink-0">
-              <button
-                onClick={() => setSelectedPrintBooking(null)}
-                className="text-xs font-semibold text-slate-650 bg-white hover:bg-slate-100 border border-slate-200 px-4 py-2 rounded-xl transition-all cursor-pointer shadow-3xs"
-              >
-                Tutup
-              </button>
-              <button
-                onClick={() => window.print()}
-                className="text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 px-5 py-2 rounded-xl flex items-center gap-1.5 transition-all cursor-pointer shadow-sm"
-              >
-                <Printer className="w-4 h-4" /> Cetak Tiket
-              </button>
-            </div>
-
+            </motion.div>
           </div>
-        </div>
-      )}
+        )}
+      </AnimatePresence>
     </div>
   );
 }
