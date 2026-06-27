@@ -586,7 +586,7 @@ export default function App() {
             >
               {isDarkMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
             </button>
-            <div className="flex items-center gap-3 bg-slate-50 border border-slate-150 p-1.5 pl-3 rounded-xl shrink-0 w-full sm:w-auto">
+            <div className="flex items-center gap-3 bg-slate-50 border border-slate-150 p-1.5 pl-3 rounded-xl shrink-0 flex-1 sm:flex-initial justify-between sm:justify-start">
               <div className="text-slate-400 p-1 hidden sm:block">
                 <UserSquare2 className="w-5 h-5 text-blue-600" />
               </div>
