@@ -847,23 +847,50 @@ export default function App() {
                         <Filter className="w-3.5 h-3.5" /> Fasilitas Pendukung Ruangan
                       </label>
                       <div className="flex flex-wrap items-center gap-3">
-                        {['AC', 'Proyektor', 'Sound System'].map(fac => (
-                          <label key={fac} className={`flex items-center gap-2 cursor-pointer group px-3 py-1.5 rounded-lg border transition-all ${filterFacilities.includes(fac) ? 'bg-blue-50 border-blue-300 text-blue-700' : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-white'}`}>
-                            <div className={`w-3.5 h-3.5 rounded-sm flex items-center justify-center border transition-all ${filterFacilities.includes(fac) ? 'bg-blue-600 border-blue-600' : 'bg-white border-slate-300 group-hover:border-blue-400'}`}>
-                              {filterFacilities.includes(fac) && <Check className="w-2.5 h-2.5 text-white" strokeWidth={3} />}
-                            </div>
-                            <span className="text-xs font-bold">{fac}</span>
-                            <input 
-                              type="checkbox" 
-                              className="hidden"
-                              checked={filterFacilities.includes(fac)}
-                              onChange={(e) => {
-                                if (e.target.checked) setFilterFacilities([...filterFacilities, fac]);
-                                else setFilterFacilities(filterFacilities.filter(f => f !== fac));
-                              }}
-                            />
-                          </label>
-                        ))}
+                        {['AC', 'Proyektor', 'Sound System'].map(fac => {
+                          const isChecked = filterFacilities.includes(fac);
+                          return (
+                            <motion.label 
+                              key={fac} 
+                              whileHover={{ scale: 1.03, y: -1 }}
+                              whileTap={{ scale: 0.97, y: 0 }}
+                              transition={{ type: "spring", stiffness: 400, damping: 15 }}
+                              className={`flex items-center gap-2 cursor-pointer group px-3 py-1.5 rounded-lg border transition-all duration-300 select-none ${
+                                isChecked 
+                                  ? 'bg-blue-50 border-blue-300 text-blue-700 shadow-xs' 
+                                  : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-white'
+                              }`}
+                            >
+                              <div className={`w-3.5 h-3.5 rounded-sm flex items-center justify-center border transition-all duration-300 relative overflow-hidden ${
+                                isChecked ? 'bg-blue-600 border-blue-600' : 'bg-white border-slate-300 group-hover:border-blue-400'
+                              }`}>
+                                <AnimatePresence>
+                                  {isChecked && (
+                                    <motion.div
+                                      initial={{ scale: 0, opacity: 0 }}
+                                      animate={{ scale: 1, opacity: 1 }}
+                                      exit={{ scale: 0, opacity: 0 }}
+                                      transition={{ type: "spring", stiffness: 500, damping: 25 }}
+                                      className="absolute inset-0 flex items-center justify-center bg-blue-600"
+                                    >
+                                      <Check className="w-2.5 h-2.5 text-white" strokeWidth={3} />
+                                    </motion.div>
+                                  )}
+                                </AnimatePresence>
+                              </div>
+                              <span className="text-xs font-bold transition-colors duration-300">{fac}</span>
+                              <input 
+                                type="checkbox" 
+                                className="hidden"
+                                checked={isChecked}
+                                onChange={(e) => {
+                                  if (e.target.checked) setFilterFacilities([...filterFacilities, fac]);
+                                  else setFilterFacilities(filterFacilities.filter(f => f !== fac));
+                                }}
+                              />
+                            </motion.label>
+                          );
+                        })}
                       </div>
                     </div>
                   </div>
