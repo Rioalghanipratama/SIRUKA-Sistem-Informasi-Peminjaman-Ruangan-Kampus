@@ -849,18 +849,30 @@ export default function App() {
                       <div className="flex flex-wrap items-center gap-3">
                         {['AC', 'Proyektor', 'Sound System'].map(fac => {
                           const isChecked = filterFacilities.includes(fac);
+                          const descriptions: Record<string, string> = {
+                            'AC': 'Pendingin ruangan (Air Conditioner) untuk menjaga suhu ruangan tetap sejuk dan nyaman selama kegiatan berlangsung.',
+                            'Proyektor': 'Layar dan proyektor multimedia modern untuk mendukung presentasi visual, seminar, atau perkuliahan.',
+                            'Sound System': 'Sistem pengeras suara terintegrasi dan mikrofon nirkabel/kabel untuk kualitas audio yang jernih.'
+                          };
                           return (
                             <motion.label 
                               key={fac} 
                               whileHover={{ scale: 1.03, y: -1 }}
                               whileTap={{ scale: 0.97, y: 0 }}
                               transition={{ type: "spring", stiffness: 400, damping: 15 }}
-                              className={`flex items-center gap-2 cursor-pointer group px-3 py-1.5 rounded-lg border transition-all duration-300 select-none ${
+                              className={`relative flex items-center gap-2 cursor-pointer group px-3 py-1.5 rounded-lg border transition-all duration-300 select-none ${
                                 isChecked 
                                   ? 'bg-blue-50 border-blue-300 text-blue-700 shadow-xs' 
                                   : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-slate-300 hover:bg-white'
                               }`}
                             >
+                              {/* Tooltip Deskripsi Fasilitas */}
+                              <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2.5 w-56 bg-slate-900/95 backdrop-blur-xs text-white text-[10px] leading-relaxed p-3 rounded-xl opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-300 shadow-md text-center z-50">
+                                <span className="font-extrabold text-blue-400 block mb-1 uppercase tracking-wider text-[9px]">{fac}</span>
+                                <p className="font-medium text-slate-200">{descriptions[fac]}</p>
+                                <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-slate-900/95"></div>
+                              </div>
+
                               <div className={`w-3.5 h-3.5 rounded-sm flex items-center justify-center border transition-all duration-300 relative overflow-hidden ${
                                 isChecked ? 'bg-blue-600 border-blue-600' : 'bg-white border-slate-300 group-hover:border-blue-400'
                               }`}>
