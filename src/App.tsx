@@ -813,6 +813,7 @@ export default function App() {
                               room={room}
                               activeRole={activeUser.role}
                               dailyOccupancyPercent={getDailyOccupancyPercent(room.id)}
+                              bookings={bookings}
                               onBook={setSelectedRoomForBooking}
                               onViewSchedule={handleViewScheduleFromRoom}
                             />
@@ -927,6 +928,7 @@ export default function App() {
                           room={room}
                           activeRole={activeUser.role}
                           dailyOccupancyPercent={getDailyOccupancyPercent(room.id)}
+                          bookings={bookings}
                           onBook={setSelectedRoomForBooking}
                           onViewSchedule={handleViewScheduleFromRoom}
                         />

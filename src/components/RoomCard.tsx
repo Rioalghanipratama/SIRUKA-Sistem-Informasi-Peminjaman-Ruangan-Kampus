@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Room } from '../types';
+import { Room, Booking } from '../types';
 import { Building, GraduationCap, Users, Cpu, MapPin, Users2, Shield, Map } from 'lucide-react';
 import MapModal from './MapModal';
 
@@ -7,13 +7,60 @@ interface RoomCardProps {
   room: Room;
   activeRole?: string;
   dailyOccupancyPercent?: number;
+  bookings?: Booking[];
   onBook: (room: Room) => void;
   onViewSchedule: (room: Room) => void;
   key?: React.Key;
 }
 
-export default function RoomCard({ room, activeRole, dailyOccupancyPercent = 0, onBook, onViewSchedule }: RoomCardProps) {
+export default function RoomCard({ room, activeRole, dailyOccupancyPercent = 0, bookings = [], onBook, onViewSchedule }: RoomCardProps) {
   const [showMap, setShowMap] = useState(false);
+
+  // Get current system date and time for availability indicator
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  const todayStr = `${year}-${month}-${day}`;
+
+  const hours = String(now.getHours()).padStart(2, '0');
+  const minutes = String(now.getMinutes()).padStart(2, '0');
+  const currentTimeStr = `${hours}:${minutes}`;
+
+  // Check if room is currently booked (approved booking at this date & time slot)
+  const isOccupiedNow = bookings.some(b => 
+    b.roomId === room.id && 
+    b.status === 'approved' && 
+    b.date === todayStr && 
+    b.startTime <= currentTimeStr && 
+    currentTimeStr < b.endTime
+  );
+
+  const renderAvailabilityBadge = () => {
+    if (room.isMaintenance) return null;
+    
+    if (isOccupiedNow) {
+      return (
+        <div className="bg-rose-600/90 backdrop-blur-sm text-white text-[9px] font-extrabold px-2 py-0.5 rounded shadow-sm flex items-center gap-1.5 uppercase tracking-wider">
+          <span className="relative flex h-1.5 w-1.5">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-rose-450"></span>
+          </span>
+          <span>Sedang Digunakan</span>
+        </div>
+      );
+    } else {
+      return (
+        <div className="bg-emerald-600/90 backdrop-blur-sm text-white text-[9px] font-extrabold px-2 py-0.5 rounded shadow-sm flex items-center gap-1.5 uppercase tracking-wider">
+          <span className="relative flex h-1.5 w-1.5">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-450"></span>
+          </span>
+          <span>Sekarang Tersedia</span>
+        </div>
+      );
+    }
+  };
 
   // Select appropriate icon
   const getIcon = () => {
@@ -46,6 +93,9 @@ export default function RoomCard({ room, activeRole, dailyOccupancyPercent = 0, 
         {/* Visual Header Grid Panel */}
       <div className={`h-36 ${room.image} relative flex items-end p-4 text-white overflow-hidden ${room.isMaintenance ? 'grayscale opacity-75' : ''}`}>
         <div className="absolute inset-0 bg-slate-900/15 group-hover:bg-slate-900/25 transition-colors duration-300"></div>
+        <div className="absolute top-3 left-3 flex items-center gap-2">
+          {renderAvailabilityBadge()}
+        </div>
         <div className="absolute top-3 right-3 flex items-center gap-2">
           {room.isMaintenance && (
             <div className="bg-amber-500/90 backdrop-blur-sm text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-sm">
